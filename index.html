@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Pc Builder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="particle-layer" aria-hidden="true"></div>
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loader"></div>
+      <p>Loading your builder…</p>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar glass-panel">
+        <div>
+          <p class="eyebrow">Build your own PC</p>
+          <h1>Custom Pc Builder</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="rgb-toggle">
+            <span>RGB</span>
+            <input type="color" id="rgbPicker" value="#00f5ff" />
+          </label>
+          <button class="ghost-btn" id="resetBtn">Reset</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel glass-panel left-panel">
+          <div class="panel-heading">
+            <h2>Choose parts</h2>
+            <p>Pick the parts you want for your build.</p>
+          </div>
+          <div class="controls" id="controls"></div>
+        </section>
+
+        <section class="panel glass-panel center-panel">
+          <div class="panel-heading">
+            <h2>Build preview</h2>
+            <p>See your PC take shape as you pick parts.</p>
+          </div>
+          <div class="case-stage">
+            <div class="case-illustration" id="caseIllustration">
+              <div class="case-top"></div>
+              <div class="case-body">
+                <div class="front-panel"></div>
+                <div class="fan fan-top"></div>
+                <div class="fan fan-bottom"></div>
+                <div class="component cpu-slot" id="cpuSlot">CPU</div>
+                <div class="component gpu-slot" id="gpuSlot">GPU</div>
+                <div class="component cooler-slot" id="coolerSlot">Cooler</div>
+                <div class="component ram-slot" id="ramSlot">RAM</div>
+                <div class="component ssd-slot" id="ssdSlot">SSD</div>
+                <div class="component psu-slot" id="psuSlot">PSU</div>
+                <div class="component motherboard-slot" id="motherboardSlot">Motherboard</div>
+              </div>
+            </div>
+            <div class="preview-footer">
+              <div class="preview-pill" id="previewCaseName">Case: Standard tower</div>
+              <div class="preview-pill" id="previewStatus">Status: Getting ready</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel glass-panel right-panel">
+          <div class="panel-heading">
+            <h2>Build summary</h2>
+            <p>See price, power, and compatibility in one place.</p>
+          </div>
+
+          <div class="summary-card hero-card">
+            <div>
+            <p class="eyebrow">Estimated total</p>
+              <h3 id="totalPrice">$0</h3>
+            </div>
+            <div class="score-badge" id="performanceScore">0/100</div>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>Power</span>
+              <strong id="powerUsage">0 W</strong>
+            </div>
+            <div class="metric-card">
+              <span>Compatibility</span>
+              <strong id="compatibilityFlag">Ready</strong>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <h3>Selected parts</h3>
+            <ul id="summaryList"></ul>
+          </div>
+
+          <div class="summary-block">
+            <h3>Warnings</h3>
+            <ul id="warningList" class="warning-list"></ul>
+          </div>
+
+          <div class="summary-block">
+            <h3>Price breakdown</h3>
+            <div class="chart" id="priceChart"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>Game performance</h3>
+            <ul id="fpsList"></ul>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-btn" id="saveBtn">Save build</button>
+            <button class="secondary-btn" id="exportBtn">Export PDF</button>
+          </div>
+          <div class="action-row">
+            <button class="secondary-btn" id="screenshotBtn">Screenshot</button>
+            <button class="secondary-btn" id="loadBtn">Load last</button>
+          </div>
+
+          <div class="summary-block">
+            <h3>Build history</h3>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
